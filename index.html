@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flag Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Flag Quiz</h1>
+      <button id="sound" class="small" aria-label="Toggle sound">🔊</button>
+    </header>
+
+    <section id="home"></section>
+
+    <section id="play" class="hide">
+      <div class="bar">
+        <span id="count"></span>
+        <span id="score"></span>
+        <span id="timer"></span>
+      </div>
+      <div class="progress"><i id="fill"></i></div>
+      <div id="prompt"></div>
+      <div id="options"></div>
+      <button id="next" class="primary hide">Next</button>
+    </section>
+
+    <section id="end" class="hide">
+      <h2>Game over</h2>
+      <p id="final" class="big"></p>
+      <p id="timeUsed" class="muted"></p>
+      <p id="note" class="muted"></p>
+      <button id="again" class="primary">Back to menu</button>
+      <h3 id="reviewTitle"></h3>
+      <div id="review"></div>
+    </section>
+  </main>
+
+  <script src="data/flags.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
