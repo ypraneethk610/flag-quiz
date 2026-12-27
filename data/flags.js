@@ -60,6 +60,30 @@ function parseList(text, level) {
 const flagURL = item => `https://flagcdn.com/w320/${item.id}.png`;
 const flagImg = item => `<img src="${flagURL(item)}" alt="Flag">`;
 
+// Groups of flags that look alike. Hard mode uses these for wrong options.
+const SIMILAR_FLAGS = [
+  "gn,gw,sn,ml,gh,cm,bo,et,bj,bf,tg",
+  "ro,ad,md,td",
+  "nl,lu,ru,sk,si,hr,rs,py",
+  "id,mc,pl",
+  "ie,ci,it,ne,in",
+  "us,lr,my",
+  "au,nz,fj,tv",
+  "se,fi,no,dk,is",
+  "jo,sd,kw,ae,ps",
+  "ye,eg,sy,iq",
+  "ar,uy,hn,sv,ni,gt",
+  "tr,tn,dz",
+  "th,cr,cu,cl,cz",
+  "de,be,ug",
+  "vn,cn,ma",
+  "bg,hu,ir,tj,gq",
+  "co,ec,ve",
+  "at,lv,pe,lb",
+  "ga,sl"
+].map(group => group.split(","));
+
+
 TOPICS.push({
   id: "flags",
   name: "Flags",
@@ -69,6 +93,7 @@ TOPICS.push({
     ...parseList(FLAG_LIST.hard, "hard")
   ],
   imageURL: flagURL,
+    similar: SIMILAR_FLAGS,
   reviewHTML: item => flagImg(item) + `<span>${item.name}</span>`,
   types: [
     {
