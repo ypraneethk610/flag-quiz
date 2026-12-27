@@ -2,7 +2,7 @@
 const MODES = {
   easy:   { label: "Easy",   rounds: 15, seconds: 0 },
   medium: { label: "Medium", rounds: 20, seconds: 120 },
-  hard:   { label: "Hard",   rounds: 30, seconds: 120 }
+    hard:   { label: "Hard",   rounds: 30, seconds: 120, similar: true }
 };
 
 // ---------- Small helpers ----------
@@ -96,6 +96,7 @@ function renderHome() {
         const best = load(bestKey(topic, type, level), 0);
         const extra = mode.seconds ? ` · ${mode.seconds}s` : "";
         const btn = document.createElement("button");
+        btn.className = "level-" + level;
         btn.innerHTML = `${mode.label}<small>${mode.rounds} Qs${extra}</small><small>Best ${best}</small>`;
         btn.onclick = () => startGame(topic, type, level);
         row.appendChild(btn);
@@ -109,6 +110,28 @@ function renderHome() {
   showScreen("home");
 }
 
+// Picks 3 wrong options. In Hard, look-alike flags come first.
+function pickWrong(topic, mode, pool, correct) {
+  let wrong = [];
+
+  if (mode.similar && topic.similar) {
+    const ids = new Set();
+    topic.similar.forEach(group => {
+      if (group.includes(correct.id)) {
+        group.forEach(id => { if (id !== correct.id) ids.add(id); });
+      }
+    });
+    wrong = shuffle(topic.items.filter(item => ids.has(item.id))).slice(0, 3);
+  }
+
+  if (wrong.length < 3) {
+    const used = wrong.map(item => item.id);
+    const rest = pool.filter(item => item.id !== correct.id && !used.includes(item.id));
+    wrong = wrong.concat(shuffle(rest).slice(0, 3 - wrong.length));
+  }
+  return wrong;
+}
+
 // ---------- Playing ----------
 function startGame(topic, type, level) {
   const mode = MODES[level];
@@ -116,7 +139,7 @@ function startGame(topic, type, level) {
 
   // Pick the questions, each with 3 wrong options from the same level
   const questions = shuffle(pool).slice(0, mode.rounds).map(correct => {
-    const wrong = shuffle(pool.filter(item => item.id !== correct.id)).slice(0, 3);
+        const wrong = pickWrong(topic, mode, pool, correct);
     return { correct: correct, options: shuffle([correct, ...wrong]) };
   });
 
